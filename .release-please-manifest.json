@@ -1,0 +1,5 @@
+{
+  "packages/tsconfig": "0.1.0",
+  "packages/eslint-config": "0.1.0",
+  "packages/prettier-config": "0.1.0"
+}

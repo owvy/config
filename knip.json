@@ -1,0 +1,9 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignore": ["fixtures/**"],
+  "ignoreDependencies": ["eslint", "react", "@types/react"],
+  "workspaces": {
+    ".": { "entry": ["scripts/*.mjs"] },
+    "packages/*": {}
+  }
+}

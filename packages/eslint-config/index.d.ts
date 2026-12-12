@@ -12,4 +12,3 @@ export interface OwvyOptions {
 }
 
 export declare function owvy(options?: OwvyOptions): Linter.Config[];
-export default owvy;

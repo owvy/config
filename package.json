@@ -10,15 +10,11 @@
   },
   "scripts": {
     "format": "prettier --write .",
-    "lint:prettier": "prettier --check .",
+    "lint": "prettier --check .",
     "test": "node scripts/test-fixtures.mjs",
-    "check": "npm run lint:prettier && npm test",
-    "changeset": "changeset",
-    "version": "changeset version && prettier --write '**/CHANGELOG.md'",
-    "release": "changeset publish"
+    "check": "npm run lint && npm test"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.2.0",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.3",
     "eslint": "^10.17.0",

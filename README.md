@@ -55,10 +55,10 @@ So a rule can't be loosened by accident: removing it breaks a fixture.
 
 1. Edit the package, and add a fixture proving the new behaviour.
 2. Run `npm run check`.
-3. Run `npx changeset` to describe the change (patch, minor or major).
-4. Open a PR. After merge, the release workflow opens a "Version packages" PR. Merging that publishes to npm.
+3. Open a PR with a [Conventional Commits](https://www.conventionalcommits.org/) title that names the package as the scope, for example `feat(eslint-config): enable unicorn/prefer-at`. PRs are squash-merged, so the title becomes the commit.
+4. After merge, release-please opens or updates a **"Release"** PR with the version bumps and changelogs. Merging it publishes to npm through [owvy/.github](https://github.com/owvy/.github)'s shared release workflow, using trusted publishing with no token.
 
-Tightening a rule is a **minor** release: repos opt in by updating, then fix what it flags.
+Versioning (while below 1.0): `fix:` is a patch, `feat:` is a minor, and a breaking change (`feat!:`) is also a minor. Tightening a rule is a `feat:`; repos opt in by updating, then fix what it flags.
 
 ## License
 

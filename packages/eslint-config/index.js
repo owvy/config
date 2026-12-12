@@ -264,5 +264,3 @@ export function owvy(options = {}) {
 		},
 	);
 }
-
-export default owvy;
