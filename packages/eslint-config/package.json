@@ -1,0 +1,48 @@
+{
+  "name": "@owvy/eslint-config",
+  "version": "0.1.0",
+  "description": "Strict, type-aware ESLint flat config for owvy packages",
+  "license": "MIT",
+  "author": "owvy (https://github.com/owvy)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/owvy/config.git",
+    "directory": "packages/eslint-config"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "LICENSE",
+    "README.md"
+  ],
+  "dependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "typescript-eslint": "^8.75.0"
+  },
+  "peerDependencies": {
+    "eslint": "^10.0.0",
+    "typescript": ">=5.4 <6.1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "homepage": "https://github.com/owvy/config/tree/main/packages/eslint-config#readme",
+  "bugs": "https://github.com/owvy/config/issues",
+  "keywords": [
+    "eslint",
+    "eslintconfig",
+    "typescript-eslint",
+    "flat-config",
+    "strict"
+  ]
+}
