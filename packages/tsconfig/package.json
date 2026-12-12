@@ -22,7 +22,7 @@
     "README.md"
   ],
   "peerDependencies": {
-    "typescript": ">=5.4"
+    "typescript": ">=5.8"
   },
   "publishConfig": {
     "access": "public",

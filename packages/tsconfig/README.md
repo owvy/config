@@ -3,7 +3,7 @@
 Strict TypeScript configs shared by every owvy package.
 
 ```sh
-npm i -D typescript @owvy/tsconfig
+npm i -D typescript @owvy/tsconfig   # TypeScript 5.8 or newer
 ```
 
 | Config                          | Use for                                                |
@@ -40,6 +40,8 @@ Beyond `strict: true`:
 - `noPropertyAccessFromIndexSignature`: index signatures need `obj['key']`.
 - `noImplicitOverride`, `noImplicitReturns`, `noFallthroughCasesInSwitch`, and no unused locals or parameters. Prefix a name with `_` to mark it as intentionally unused.
 - `verbatimModuleSyntax`: type-only imports must use `import type`.
+- `erasableSyntaxOnly`: no `enum`, `namespace` or constructor parameter properties. The source stays plain modern TypeScript that Node can run by stripping types.
+- `noUncheckedSideEffectImports`: `import './setup.js'` must point to a file that exists.
 - `isolatedDeclarations` (in `lib`): exported functions need explicit return types, so declaration files are fast to build and never change by accident.
 
 Module settings are `NodeNext`, which keeps the source honest about Node ESM/CJS resolution. A bundler such as tsdown or tsup builds the output; `noEmit` is on.

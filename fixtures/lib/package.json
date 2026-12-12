@@ -1,0 +1,9 @@
+{
+  "name": "fixture-lib",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@owvy/eslint-config": "*",
+    "vitest": "*"
+  }
+}

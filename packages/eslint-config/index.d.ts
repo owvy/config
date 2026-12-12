@@ -7,6 +7,8 @@ export interface OwvyOptions {
 	readonly ignores?: readonly string[];
 	/** Directory containing tsconfig.json. Default: process.cwd(). Pass `import.meta.dirname`. */
 	readonly tsconfigRootDir?: string;
+	/** Files whose exports need JSDoc (the public API). Default: ['src/index.ts', 'src/index.tsx']. */
+	readonly publicApi?: readonly string[];
 }
 
 export declare function owvy(options?: OwvyOptions): Linter.Config[];

@@ -1,0 +1,8 @@
+{
+  "name": "fixture-bad-decl",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@owvy/eslint-config": "*"
+  }
+}

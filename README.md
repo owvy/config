@@ -16,7 +16,7 @@ npm i -D typescript eslint prettier @owvy/tsconfig @owvy/eslint-config @owvy/pre
 
 ```jsonc
 // tsconfig.json
-{ "extends": "@owvy/tsconfig/base.json", "include": ["src", "test", "*.ts"] }
+{ "extends": "@owvy/tsconfig/base.json", "include": ["src", "test", "*.ts"] } // *.ts = config files
 ```
 
 ```jsonc

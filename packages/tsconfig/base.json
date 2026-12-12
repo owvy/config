@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
-  "display": "owvy — base (strictest; for tests, examples and apps)",
+  "display": "owvy \u2014 base (strictest; for tests, examples and apps)",
   "compilerOptions": {
     "target": "ES2022",
     "lib": ["ES2022"],
@@ -8,7 +8,6 @@
     "moduleResolution": "NodeNext",
     "moduleDetection": "force",
     "resolveJsonModule": true,
-
     "strict": true,
     "exactOptionalPropertyTypes": true,
     "noUncheckedIndexedAccess": true,
@@ -20,7 +19,8 @@
     "noUnusedParameters": true,
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,
-
+    "erasableSyntaxOnly": true,
+    "noUncheckedSideEffectImports": true,
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "forceConsistentCasingInFileNames": true,
