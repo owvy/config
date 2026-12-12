@@ -1,6 +1,6 @@
 {
   "name": "@owvy/tsconfig",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Strict shared TypeScript configs for owvy packages",
   "license": "MIT",
   "author": "owvy (https://github.com/owvy)",
