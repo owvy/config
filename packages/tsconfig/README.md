@@ -44,4 +44,4 @@ Beyond `strict: true`:
 - `noUncheckedSideEffectImports`: `import './setup.js'` must point to a file that exists.
 - `isolatedDeclarations` (in `lib`): exported functions need explicit return types, so declaration files are fast to build and never change by accident.
 
-Module settings are `NodeNext`, which keeps the source honest about Node ESM/CJS resolution. A bundler such as tsdown or tsup builds the output; `noEmit` is on.
+Module settings are `module: "preserve"` with `moduleResolution: "bundler"`: source is always ES modules and imports resolve the way tsdown/tsup resolve them, whether the package is `"type": "module"` or `"commonjs"`. The bundler builds the ESM and CJS output; `noEmit` is on. Relative imports may use `.js` extensions or none.

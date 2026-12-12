@@ -91,6 +91,7 @@ export function owvy(options = {}) {
 				'unicorn/no-unreadable-object-destructuring': 'off', // `{ args: [id] }` is fine
 				'unicorn/no-await-expression-member': 'off', // `(await res).json()` is fine
 				'unicorn/import-style': 'off',
+				'unicorn/no-this-outside-of-class': 'off', // `this` in object-literal getters/methods is valid JS
 				'unicorn/no-null': 'off', // null is a legitimate value (fallbacks, React)
 				'unicorn/no-useless-undefined': 'off', // conflicts with explicit `return undefined` / optional args
 				'unicorn/no-array-callback-reference': 'off', // `.filter(isFoo)` is idiomatic with type guards
