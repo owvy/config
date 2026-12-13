@@ -25,6 +25,8 @@
     "isolatedModules": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
+    "types": [],
+    "libReplacement": false,
     "noEmit": true
   }
 }

@@ -1,0 +1,24 @@
+# Keeps the bundled ESLint plugins and the workflow actions current.
+# Runtime dependency bumps are `fix(deps):` so they release a new @owvy/config;
+# dev-only bumps are `chore(deps):` and don't.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: fix
+      prefix-development: chore
+      include: scope
+    groups:
+      eslint-plugins:
+        dependency-type: production
+      dev:
+        dependency-type: development
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci

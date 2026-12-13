@@ -48,7 +48,7 @@ export function owvy(options = {}) {
 					tsconfigRootDir,
 				},
 			},
-			linterOptions: { reportUnusedDisableDirectives: 'error' },
+			linterOptions: { reportUnusedDisableDirectives: 'error', reportUnusedInlineConfigs: 'error' },
 			rules: {
 				'@typescript-eslint/no-explicit-any': 'error',
 				'@typescript-eslint/consistent-type-imports': ['error', { fixStyle: 'inline-type-imports' }],
@@ -68,6 +68,23 @@ export function owvy(options = {}) {
 				'@typescript-eslint/prefer-readonly': 'error',
 				'@typescript-eslint/method-signature-style': 'error',
 				'@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
+				// `if (count)` is false for 0 and `if (name)` for '': say what you mean.
+				'@typescript-eslint/strict-boolean-expressions': [
+					'error',
+					{ allowString: false, allowNumber: false, allowNullableObject: true },
+				],
+				// `[10, 9, 1].sort()` sorts as strings: [1, 10, 9].
+				'@typescript-eslint/require-array-sort-compare': ['error', { ignoreStringArrays: true }],
+				// `x as Foo` that narrows is an unchecked claim; use a type guard or `satisfies`.
+				'@typescript-eslint/no-unsafe-type-assertion': 'error',
+				'@typescript-eslint/consistent-type-assertions': [
+					'error',
+					{ assertionStyle: 'as', objectLiteralTypeAssertions: 'never' },
+				],
+				'@typescript-eslint/no-shadow': 'error',
+				'@typescript-eslint/no-loop-func': 'error',
+				'@typescript-eslint/default-param-last': 'error',
+				'@typescript-eslint/no-useless-empty-export': 'error',
 
 				eqeqeq: ['error', 'always', { null: 'ignore' }],
 				'no-console': 'error',
@@ -76,6 +93,27 @@ export function owvy(options = {}) {
 				'object-shorthand': 'error',
 				'prefer-template': 'error',
 				'no-implicit-coercion': 'error',
+				// Bug patterns not covered by eslint:recommended:
+				'array-callback-return': ['error', { checkForEach: true }],
+				'no-promise-executor-return': 'error',
+				'no-self-compare': 'error',
+				'no-template-curly-in-string': 'error',
+				'no-unmodified-loop-condition': 'error',
+				'no-unreachable-loop': 'error',
+				'no-constructor-return': 'error',
+				'no-return-assign': ['error', 'always'],
+				'no-sequences': ['error', { allowInParentheses: false }],
+				'no-useless-concat': 'error',
+				'no-useless-rename': 'error',
+				'no-new-wrappers': 'error',
+				'no-extend-native': 'error',
+				'no-eval': 'error',
+				'no-new-func': 'error',
+				'no-var': 'error',
+				'prefer-object-has-own': 'error',
+				'default-case-last': 'error',
+				'logical-assignment-operators': ['error', 'always', { enforceForIfStatements: true }],
+				curly: ['error', 'all'],
 			},
 		},
 
@@ -119,6 +157,8 @@ export function owvy(options = {}) {
 				'import-x/first': 'error',
 				'import-x/newline-after-import': 'error',
 				'import-x/no-extraneous-dependencies': ['error', { devDependencies: DEV_FILES }],
+				// Named exports only: default exports break CJS interop (`require(x).default`) and rename freely.
+				'import-x/no-default-export': 'error',
 				// TypeScript already checks these, and they are slow:
 				'import-x/named': 'off',
 				'import-x/namespace': 'off',
@@ -219,6 +259,11 @@ export function owvy(options = {}) {
 				'vitest/no-disabled-tests': 'error',
 				'vitest/expect-expect': ['error', { assertFunctionNames: ['expect', 'expectTypeOf', 'assertType', 'assert*'] }],
 				'vitest/valid-title': 'off',
+				'vitest/no-conditional-expect': 'error',
+				'vitest/no-conditional-in-test': 'error',
+				'vitest/no-standalone-expect': 'error',
+				'vitest/require-to-throw-message': 'error',
+				'vitest/prefer-strict-equal': 'error', // toEqual ignores undefined properties and class types
 
 				'@typescript-eslint/no-empty-function': 'off',
 				'@typescript-eslint/no-non-null-assertion': 'off',
@@ -231,6 +276,7 @@ export function owvy(options = {}) {
 				'@typescript-eslint/no-extraneous-class': 'off',
 				'@typescript-eslint/consistent-type-definitions': 'off',
 				'@typescript-eslint/prefer-readonly': 'off',
+				'@typescript-eslint/no-unsafe-type-assertion': 'off', // fixtures and partial mocks
 				'unicorn/consistent-function-scoping': 'off',
 				'unicorn/max-nested-calls': 'off', // expect(fn(arg))() is normal in tests
 				'unicorn/no-thenable': 'off', // tests build fake thenables on purpose
@@ -257,6 +303,11 @@ export function owvy(options = {}) {
 			files: NODE_FILES,
 			languageOptions: { globals: globals.node },
 			rules: { 'no-console': 'off', 'unicorn/no-process-exit': 'off' },
+		},
+		// Tools load these files through their default export.
+		{
+			files: [...NODE_FILES, '**/*.config.*', '**/*.stories.{ts,tsx}', '.storybook/**'],
+			rules: { 'import-x/no-default-export': 'off' },
 		},
 		{ files: ['**/*.{js,mjs,cjs}'], ...tseslint.configs.disableTypeChecked },
 		{
