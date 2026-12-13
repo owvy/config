@@ -1,6 +1,6 @@
 {
   "name": "@owvy/config",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Strict shared TypeScript, ESLint and Prettier config for owvy packages",
   "license": "MIT",
   "author": "owvy (https://github.com/owvy)",
