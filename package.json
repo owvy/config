@@ -1,18 +1,86 @@
 {
-  "name": "owvy-config",
-  "private": true,
-  "type": "module",
-  "workspaces": [
-    "packages/*"
+  "name": "@owvy/config",
+  "version": "0.1.0",
+  "description": "Strict shared TypeScript, ESLint and Prettier config for owvy packages",
+  "license": "MIT",
+  "author": "owvy (https://github.com/owvy)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/owvy/config.git"
+  },
+  "homepage": "https://github.com/owvy/config#readme",
+  "bugs": "https://github.com/owvy/config/issues",
+  "keywords": [
+    "eslint",
+    "eslintconfig",
+    "flat-config",
+    "typescript-eslint",
+    "tsconfig",
+    "prettier",
+    "prettier-config",
+    "strict"
   ],
+  "type": "module",
   "engines": {
     "node": ">=22"
   },
+  "exports": {
+    "./eslint": {
+      "types": "./eslint/index.d.ts",
+      "default": "./eslint/index.js"
+    },
+    "./prettier": {
+      "types": "./prettier/index.d.ts",
+      "default": "./prettier/index.js"
+    },
+    "./tsconfig/base.json": "./tsconfig/base.json",
+    "./tsconfig/lib.json": "./tsconfig/lib.json",
+    "./tsconfig/react.json": "./tsconfig/react.json",
+    "./tsconfig/react-lib.json": "./tsconfig/react-lib.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "eslint",
+    "prettier",
+    "tsconfig",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
   "scripts": {
     "format": "prettier --write .",
     "lint": "prettier --check .",
     "test": "node scripts/test-fixtures.mjs",
     "check": "npm run lint && npm test"
+  },
+  "dependencies": {
+    "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
+    "@eslint-react/eslint-plugin": "^5.30.9",
+    "@eslint/js": "^10.0.1",
+    "@vitest/eslint-plugin": "^1.6.28",
+    "eslint-import-resolver-typescript": "^4.4.6",
+    "eslint-plugin-import-x": "^4.20.1",
+    "eslint-plugin-jsdoc": "^65.8.0",
+    "eslint-plugin-perfectionist": "^5.14.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-regexp": "^3.3.3",
+    "eslint-plugin-sonarjs": "^4.2.3",
+    "eslint-plugin-unicorn": "^80.0.0",
+    "globals": "^17.15.0",
+    "typescript-eslint": "^8.75.0"
+  },
+  "peerDependencies": {
+    "eslint": "^10.0.0",
+    "prettier": "^3.0.0",
+    "typescript": ">=5.8 <6.1"
+  },
+  "peerDependenciesMeta": {
+    "eslint": {
+      "optional": true
+    },
+    "prettier": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
@@ -22,5 +90,10 @@
     "react": "^19.3.1",
     "typescript": "~6.0",
     "vitest": "^5.1.2"
-  }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "prettier": "./prettier/index.js"
 }

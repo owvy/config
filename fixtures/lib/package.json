@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "devDependencies": {
-    "@owvy/eslint-config": "*",
+    "@owvy/config": "*",
     "vitest": "*"
   }
 }

@@ -1,1 +1,1 @@
-{ "extends": "@owvy/tsconfig/react-lib.json", "include": ["src"] }
+{ "extends": "@owvy/config/tsconfig/react-lib.json", "include": ["src"] }

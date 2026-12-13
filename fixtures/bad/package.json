@@ -6,6 +6,6 @@
     "react": "^19.0.0"
   },
   "devDependencies": {
-    "@owvy/eslint-config": "*"
+    "@owvy/config": "*"
   }
 }
