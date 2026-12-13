@@ -72,29 +72,21 @@ export default [
 
 ### ESLint rules
 
-| Plugin                                                                           | What it enforces                                                                                                                 |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `@eslint/js`, typescript-eslint **`strictTypeChecked` + `stylisticTypeChecked`** | No `any`, no unsafe `any` flow, safe promises, exhaustive `switch`, `import type`, readonly class members                        |
-| `eslint-plugin-unicorn`                                                          | Modern JS: `node:` imports, `.at()`, `for…of`, `Number.isSafeInteger`, better errors. The noisy naming rules are off.            |
-| `eslint-plugin-import-x`                                                         | No import cycles; dependencies must be declared in `package.json` (dev-only files may use devDependencies); no duplicate imports |
-| `eslint-plugin-perfectionist`                                                    | Sorted imports and exports (auto-fixable)                                                                                        |
-| `eslint-plugin-sonarjs`                                                          | Cognitive complexity ≤ 15, duplicated branches, nested template literals, slow regular expressions                               |
-| `eslint-plugin-regexp`                                                           | Broken, redundant or slow regular expressions                                                                                    |
-| `@eslint-community/eslint-plugin-eslint-comments`                                | Every `eslint-disable` must name the rule and say why                                                                            |
-| `eslint-plugin-jsdoc`                                                            | Exported functions, classes and types in `publicApi` files need a description                                                    |
-| `@vitest/eslint-plugin`                                                          | No `.only` or `.skip` left in, every test asserts                                                                                |
-| `eslint-plugin-react-hooks` + `@eslint-react` (with `react: true`)               | Rules of hooks, keys, effects, refs. React 19-only suggestions are off, because owvy libraries also support React 18.            |
+| Plugin                                                                           | What it enforces                                                                                                                                                                                 |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `@eslint/js`, typescript-eslint **`strictTypeChecked` + `stylisticTypeChecked`** | No `any`, no unsafe `any` flow, safe promises, exhaustive `switch`, `import type`, readonly class members                                                                                        |
+| Extra typescript-eslint and core rules                                           | Booleans only in conditions (`if (count)` must be `if (count > 0)`), no narrowing `as` casts, numeric `.sort()` needs a comparator, no shadowing, braces on every block, `${}` in a plain string |
+| `eslint-plugin-unicorn`                                                          | Modern JS: `node:` imports, `.at()`, `for…of`, `Number.isSafeInteger`, better errors. The noisy naming rules are off.                                                                            |
+| `eslint-plugin-import-x`                                                         | No import cycles; dependencies must be declared in `package.json` (dev-only files may use devDependencies); no duplicate imports; named exports only (config and story files may default-export) |
+| `eslint-plugin-perfectionist`                                                    | Sorted imports and exports (auto-fixable)                                                                                                                                                        |
+| `eslint-plugin-sonarjs`                                                          | Cognitive complexity ≤ 15, duplicated branches, nested template literals, slow regular expressions                                                                                               |
+| `eslint-plugin-regexp`                                                           | Broken, redundant or slow regular expressions                                                                                                                                                    |
+| `@eslint-community/eslint-plugin-eslint-comments`                                | Every `eslint-disable` must name the rule and say why                                                                                                                                            |
+| `eslint-plugin-jsdoc`                                                            | Exported functions, classes and types in `publicApi` files need a description                                                                                                                    |
+| `@vitest/eslint-plugin`                                                          | No `.only` or `.skip` left in, every test asserts, no assertions hidden behind `if`, `toStrictEqual` over `toEqual`, `toThrow` names the error                                                   |
+| `eslint-plugin-react-hooks` + `@eslint-react` (with `react: true`)               | Rules of hooks, keys, effects, refs. React 19-only suggestions are off, because owvy libraries also support React 18.                                                                            |
 
 **Tests** (`*.test.*`, `test/`, setup files) keep full type safety, with the rules that fight test idioms relaxed (empty functions, fake thenables, deeply nested calls). **Scripts and config files** get Node globals and may use `console`.
-
-Extend it like any flat config:
-
-```js
-export default [
-  ...owvy({ tsconfigRootDir: import.meta.dirname }),
-  { rules: { 'sonarjs/cognitive-complexity': ['error', 20] } },
-];
-```
 
 Requires ESLint 10 and TypeScript 5.8–6.0. typescript-eslint does not support TypeScript 7 yet.
 
@@ -109,6 +101,7 @@ Beyond `strict: true`:
 - `verbatimModuleSyntax`: type-only imports must use `import type`.
 - `erasableSyntaxOnly`: no `enum`, `namespace` or constructor parameter properties. The source stays plain modern TypeScript that Node can run by stripping types.
 - `noUncheckedSideEffectImports`: `import './setup.js'` must point to a file that exists.
+- `types: []`: no `@types/*` package is loaded implicitly, so Node or test-runner globals can't leak into library code. Opt in per project, for example `"types": ["node"]` in the `tsconfig.json` that covers scripts. This matches TypeScript 6's default.
 - `isolatedDeclarations` (in `lib`): exported functions need explicit return types, so declaration files are fast to build and never change by accident.
 
 Module settings are `module: "preserve"` with `moduleResolution: "bundler"`: source is always ES modules and imports resolve the way tsdown/tsup resolve them, whether the package is `"type": "module"` or `"commonjs"`. The bundler builds the ESM and CJS output; `noEmit` is on. Relative imports may use `.js` extensions or none.
