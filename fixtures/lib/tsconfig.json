@@ -1,1 +1,1 @@
-{ "extends": "@owvy/tsconfig/base.json", "include": ["src", "*.ts", "*.js"] }
+{ "extends": "@owvy/config/tsconfig/base.json", "include": ["src", "*.ts", "*.js"] }

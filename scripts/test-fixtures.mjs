@@ -1,10 +1,17 @@
 // Proves the shared configs work: good fixtures must pass cleanly; every file in
 // fixtures/bad must fail with the exact ESLint rule / TS error it declares.
 import { execFileSync } from 'node:child_process';
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
+
+// Fixtures import the package by name (`@owvy/config/eslint`, `@owvy/config/tsconfig/...`),
+// exactly like a consumer. Link the repo into node_modules so those imports resolve to this checkout.
+const link = join(root, 'node_modules', '@owvy', 'config');
+mkdirSync(dirname(link), { recursive: true });
+rmSync(link, { recursive: true, force: true });
+symlinkSync(root, link, 'dir');
 const bin = (name) => join(root, 'node_modules', '.bin', name);
 let failures = 0;
 

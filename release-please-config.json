@@ -2,11 +2,6 @@
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
   "release-type": "node",
   "bump-minor-pre-major": true,
-  "include-component-in-tag": true,
-  "bootstrap-sha": "5feda75e80f723254957d0f2bf2c59e2ac0d8b6f",
-  "packages": {
-    "packages/tsconfig": {},
-    "packages/eslint-config": {},
-    "packages/prettier-config": {}
-  }
+  "bootstrap-sha": "8040401351005418280a92ef236a65b99a73cc8f",
+  "packages": { ".": {} }
 }
